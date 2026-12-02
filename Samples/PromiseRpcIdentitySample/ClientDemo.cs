@@ -27,14 +27,11 @@ internal sealed class ClientDemo
     }
     if (!TcpFactoryConfig.TryParseEndpoint(endpoint, out IPEndPoint? ipe))
     {
-      await Console.Error.WriteLineAsync($"Invalid endpoint: {endpoint}");
+      await Console.Error.WriteLineAsync($"Invalid endpoint: {endpoint}", cancel);
       return;
     }
     // Set admission policy to allow anyone.  The default policy allows connections ONLY with those explicitly approved.
-    if (admission is not null)
-    {
-      admission.Policy = AdmissionManager.AdmissionPolicy.AllowAll;
-    }
+    admission?.Policy = AdmissionManager.AdmissionPolicy.AllowAll;
     Console.WriteLine($"Endpoint: {ipe}, Identity: {certMgr?.Identity}");
 
     // Create TCP Scope.

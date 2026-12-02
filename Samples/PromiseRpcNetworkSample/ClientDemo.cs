@@ -28,7 +28,7 @@ internal sealed class ClientDemo
     }
     if (!TcpFactoryConfig.TryParseEndpoint(endpoint, out IPEndPoint? ipe))
     {
-      await Console.Error.WriteLineAsync($"Invalid endpoint: {endpoint}");
+      await Console.Error.WriteLineAsync($"Invalid endpoint: {endpoint}", cancel);
       return;
     }
     Console.WriteLine($"Endpoint: {ipe}");

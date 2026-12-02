@@ -47,7 +47,7 @@ internal sealed class HostDemo
       await using SteamListener s = await factory.ListenP2P();
       if (!api.Client.GetISteamNetworkingSockets().GetIdentity(out SteamNetworkingIdentity identity))
       {
-        await Console.Error.WriteLineAsync("Failed to get listener identity");
+        await Console.Error.WriteLineAsync("Failed to get listener identity", cancel);
         return;
       }
       Console.WriteLine($"Created listener: SteamID: {identity.SteamID} InstanceId: {await root.GetId()}");
